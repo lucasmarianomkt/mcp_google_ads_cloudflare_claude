@@ -1,0 +1,31 @@
+/**
+ * MCP do Google Ads da Morro Alto (Cloudflare Workers).
+ * Configuração: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "google-ads-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // URL que o Claude usa para se conectar. O script de instalação
+    // troca este valor pela URL real do Worker (…workers.dev/mcp).
+    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // MCC da Morro Alto: as consultas passam por ela.
+    "GOOGLE_ADS_LOGIN_CUSTOMER_ID": "8182479952",
+    "GOOGLE_ADS_API_VERSION": "v25"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "SUBSTITUIR_PELO_ID_DO_KV"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  }
+}
